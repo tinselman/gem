@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gem — Level One</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M16 3 27 13 16 29 5 13Z' fill='%2366e0d4' stroke='%23fff' stroke-width='1.2'/%3E%3Cpath d='M5 13h22M16 3l-5 10 5 16 5-16z' fill='none' stroke='%23fff' stroke-width='.8'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; }
+  .card { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+          background: rgba(0, 0, 0, 0.35); cursor: pointer; }
+  .card.on { display: flex; }
+  .card .inner { background: #edece8; color: #0a0a0a; border: 2px solid #0a0a0a; outline: 1px solid #0a0a0a;
+          outline-offset: 5px; padding: 38px 60px 30px; text-align: center; max-width: 560px;
+          font-family: Baskerville, "Libre Baskerville", "Big Caslon", Georgia, serif; }
+  .lvl { font-size: 34px; letter-spacing: 0.32em; margin-left: 0.32em; }
+  .line { font-size: 19px; font-style: italic; margin: 16px 0 26px; }
+  .go { font-size: 14px; letter-spacing: 0.25em; text-transform: uppercase; margin-left: 0.25em; }
+  .keys { font-size: 12px; letter-spacing: 0.08em; color: #444; margin-top: 22px; }
+  #msg { position: fixed; left: 0; right: 0; bottom: 12%; text-align: center; color: #f2f1ed; pointer-events: none;
+         font-family: Baskerville, "Libre Baskerville", Georgia, serif; font-size: 22px; font-style: italic;
+         letter-spacing: 0.04em; text-shadow: 0 0 3px #000, 0 0 10px #000; opacity: 0; transition: opacity 0.8s; }
+  #msg.on { opacity: 1; }
+  #snd { position: fixed; right: 14px; bottom: 12px; width: 30px; height: 30px; border-radius: 50%;
+         border: 1px solid rgba(240, 240, 235, 0.55); background: rgba(0, 0, 0, 0.35); color: #eee;
+         font: 15px Georgia, serif; cursor: pointer; padding: 0; }
+  #snd.off { opacity: 0.4; text-decoration: line-through; }
+</style>
+  <script type="module" crossorigin src="./assets/index-CUinvNwK.js"></script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="card" class="card">
+  <div class="inner">
+    <div class="lvl" id="cardLvl">LEVEL ONE</div>
+    <div class="line" id="cardLine">Take the gem. Touch no mantis.</div>
+    <div class="go" id="cardGo">click to begin</div>
+    <div class="keys" id="cardKeys">W A S D walk &nbsp;·&nbsp; the mouse looks &nbsp;·&nbsp; C creeps &nbsp;·&nbsp; Shift dashes &nbsp;·&nbsp; Esc pauses &nbsp;·&nbsp; M sound</div>
+  </div>
+</div>
+<div id="msg"></div>
+<button id="snd" title="sound (M)">♪</button>
+</body>
+</html>
